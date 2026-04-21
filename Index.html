@@ -1,340 +1,899 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.6">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.3px Menlo; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.3px Menlo; -webkit-text-stroke: #000000; background-color: #ffffff}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.3px Menlo; color: #000000; -webkit-text-stroke: #000000; background-color: #ffffff}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.3px Menlo; -webkit-text-stroke: #000000; background-color: #ffffff; min-height: 15.0px}
-    span.s1 {font: 12.0px Helvetica; font-kerning: none}
-    span.s2 {font-kerning: none; background-color: #ffffff}
-    span.s3 {font-kerning: none}
-    span.s4 {font: 13.3px 'Apple Color Emoji'; font-kerning: none}
-    span.s5 {font: 13.3px Helvetica; font-kerning: none}
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+  <meta name="theme-color" content="#f4f4f4" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SplitTrip</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+    * {
+      box-sizing: border-box;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ebebeb;
+      overflow: hidden;
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 372px;
+      height: 760px;
+      margin: 16px auto;
+      border: 12px solid #111111;
+      border-radius: 42px;
+      background: #111111;
+      overflow: hidden;
+      box-shadow:
+        0 28px 60px -20px rgba(0, 0, 0, 0.45),
+        0 0 0 10px #1d1d1d;
+    }
+
+    .status-bar {
+      height: 40px;
+      background: #f4f4f4;
+      color: #111111;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 20px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .app-screen {
+      height: calc(100% - 40px);
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet {
+      animation: rise 0.22s ease-out;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(18px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 0;
+      }
+
+      .phone-frame {
+        max-width: 100%;
+        height: 100vh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
   </style>
 </head>
-<body>
-<p class="p1"><span class="s1">`</span><span class="s2">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p2"><span class="s3">&lt;html lang="en"&gt;</span></p>
-<p class="p3"><span class="s3">&lt;link rel="manifest" href="manifest.json"&gt;</span></p>
-<p class="p2"><span class="s3">&lt;head&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;title&gt;SplitTrip • Minimal Splitwise&lt;/title&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;amp;display=swap');</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>* { font-family: 'Inter', system_ui, sans-serif; }</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>body {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>background: #f8f4ed;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>margin: 0;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>padding: 0;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>height: 100vh;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>overflow: hidden;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>.phone-frame {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>max-width: 380px;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>margin: 20px auto;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>border: 14px solid #111827;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>border-radius: 52px;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3),</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>0 0 0 12px #1f2937;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>overflow: hidden;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>height: 780px;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>background: #111827;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>position: relative;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>.status-bar {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>height: 44px;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>background: #f8f4ed;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>display: flex;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>align-items: flex-end;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>padding: 0 24px;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>color: #111827;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>font-size: 13px;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>font-weight: 500;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>.app-screen {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>background: #f8f4ed;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>height: calc(100% - 44px);</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>display: flex;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>flex-direction: column;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>border-radius: 38px;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>overflow: hidden;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>.modal {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>@keyframes pop {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>0% { transform: scale(0.95); opacity: 0; }</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>100% { transform: scale(1); opacity: 1; }</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
-<p class="p2"><span class="s3">&lt;/head&gt;</span></p>
-<p class="p2"><span class="s3">&lt;body class="flex items-center justify-center min-h-screen bg-[#f8f4ed] p-4"&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;!-- PHONE PREVIEW (exactly how it will look on your Android phone) --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;div class="phone-frame"&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;!-- Android Status Bar --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;div class="status-bar"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;div class="flex-1"&gt;10:35&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-3"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;span&gt;72°&lt;/span&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs"&gt;92%&lt;/span&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;!-- The Actual App --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;div class="app-screen"&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;!-- App Header --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;div class="bg-[#f8f4ed] px-6 py-5 border-b border-[#e5d9c8] flex items-center justify-between"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="w-9 h-9 bg-[#d1b48c] rounded-3xl flex items-center justify-center text-3xl shadow-inner"&gt;</span><span class="s4">🧳</span><span class="s3">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl font-semibold tracking-[-1px] text-[#111827]"&gt;SplitTrip&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div onclick="showProfile()" class="w-9 h-9 bg-[#e5d9c8] rounded-3xl flex items-center justify-center text-2xl cursor-pointer"&gt;</span><span class="s4">👋</span><span class="s3">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;!-- Main Content Area --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;div class="flex-1 overflow-y-auto p-6 space-y-6" id="app-content"&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">                </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;!-- Trips List (Home Screen) --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div id="home-screen"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-semibold text-[#111827] mb-5"&gt;Your Trips&lt;/h2&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div id="trips-container" class="space-y-4"&gt;&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">                    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;button onclick="showNewTripModal()"<span class="Apple-converted-space"> </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                            </span>class="mt-8 w-full h-14 bg-[#111827] text-white rounded-3xl text-lg font-medium flex items-center justify-center gap-2"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;span class="text-3xl leading-none"&gt;+&lt;/span&gt;<span class="Apple-converted-space"> </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>NEW TRIP</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">                </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;!-- Trip Detail Screen --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div id="detail-screen" class="hidden"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-6"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;button onclick="goBack()" class="text-4xl text-[#111827]"&gt;←&lt;/button&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div id="detail-header" class="text-center flex-1"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                            </span>&lt;div id="trip-name-detail" class="text-2xl font-semibold"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                            </span>&lt;div id="trip-date-detail" class="text-sm text-[#8c7f6a]"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="w-10"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">                    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white rounded-3xl p-6 mb-6"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="text-center"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                            </span>&lt;div class="text-[#8c7f6a] text-xs"&gt;TOTAL SPENT&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                            </span>&lt;div id="total-spent" class="text-6xl font-semibold text-[#111827]"&gt;</span><span class="s5">₹</span><span class="s3">0&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">                    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;button onclick="showAddExpenseModal()"<span class="Apple-converted-space"> </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                            </span>class="w-full h-12 bg-[#d1b48c] text-white rounded-3xl text-lg font-medium mb-8 flex items-center justify-center"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>+ Add Expense</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">                    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div id="detail-expenses" class="space-y-4"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;!-- Bottom Android Navigation --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;div class="h-16 bg-white flex items-center justify-around text-3xl border-t border-[#e5d9c8]"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div onclick="navigateHome()" class="cursor-pointer"&gt;</span><span class="s4">🏠</span><span class="s3">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div onclick="navigateHome()" class="cursor-pointer"&gt;</span><span class="s4">✈️</span><span class="s3">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div onclick="showNewTripModal()" class="cursor-pointer -mt-8 w-16 h-16 bg-[#d1b48c] text-white rounded-3xl flex items-center justify-center text-4xl shadow-2xl"&gt;</span><span class="s4">💸</span><span class="s3">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div onclick="navigateHome()" class="cursor-pointer"&gt;</span><span class="s4">📊</span><span class="s3">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div onclick="navigateHome()" class="cursor-pointer"&gt;</span><span class="s4">👥</span><span class="s3">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;!-- New Trip Modal --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;div onclick="if(event.target.id==='new-trip-modal')hideModals()"<span class="Apple-converted-space"> </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">         </span>id="new-trip-modal"</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">         </span>class="hidden fixed inset-0 bg-black/70 z-50 flex items-end"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;div class="modal bg-white w-full rounded-t-3xl p-8"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-semibold mb-6"&gt;New Trip&lt;/h2&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;input id="modal-trip-name" type="text" placeholder="Goa Beach 2026" class="w-full px-5 py-5 bg-[#f8f4ed] rounded-3xl text-xl outline-none mb-6"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;textarea id="modal-friends" rows="3" class="w-full px-5 py-5 bg-[#f8f4ed] rounded-3xl text-xl outline-none resize-none" placeholder="Rudy, Priya, Aarav, Neha"&gt;&lt;/textarea&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-4 mt-8"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;button onclick="hideModals()" class="flex-1 py-5 text-[#111827] font-medium"&gt;Cancel&lt;/button&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;button onclick="createTrip()" class="flex-1 py-5 bg-[#111827] text-white font-medium rounded-3xl"&gt;Create&lt;/button&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;!-- Add Expense Modal --&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;div onclick="if(event.target.id==='add-expense-modal')hideModals()"<span class="Apple-converted-space"> </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">         </span>id="add-expense-modal"</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">         </span>class="hidden fixed inset-0 bg-black/70 z-50 flex items-end"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;div class="modal bg-white w-full rounded-t-3xl p-8"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-semibold mb-6"&gt;New Expense&lt;/h2&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;input id="modal-expense-name" type="text" placeholder="Dinner at beach shack" class="w-full px-5 py-5 bg-[#f8f4ed] rounded-3xl text-xl outline-none mb-6"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-4 mb-6"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div class="flex-1"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs font-medium text-[#8c7f6a] mb-2"&gt;AMOUNT&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="relative"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;span class="absolute left-5 top-1/2 text-3xl text-[#d1b48c]"&gt;</span><span class="s5">₹</span><span class="s3">&lt;/span&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;input id="modal-expense-amount" type="number" placeholder="2400" class="w-full pl-12 py-5 bg-[#f8f4ed] rounded-3xl text-3xl outline-none"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div class="flex-1"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs font-medium text-[#8c7f6a] mb-2"&gt;PAID BY&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;select id="modal-paid-by" class="w-full py-5 bg-[#f8f4ed] rounded-3xl text-xl outline-none"&gt;&lt;/select&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>&lt;button onclick="addExpense()" class="w-full py-5 bg-[#d1b48c] text-white text-xl font-medium rounded-3xl"&gt;Add Expense&lt;/button&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">    </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>// Simple demo data</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>let trips = [{</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>id: 1,</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>name: "Goa Beach Escape",</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>date: "April 9, 2026",</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>members: ["Rudy", "Priya", "Aarav", "Neha"],</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>expenses: [</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>{ id: 101, desc: "Beach dinner", amount: 2400, paidBy: "Rudy" },</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>{ id: 102, desc: "Scooter rental", amount: 1200, paidBy: "Priya" }</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>]</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}]</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>let currentTrip = null</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function renderHome() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const container = document.getElementById('trips-container')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>container.innerHTML = trips.map(t =&gt; `</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div onclick="openTrip(${t.id})" class="bg-white rounded-3xl p-5 flex justify-between items-center cursor-pointer"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="font-semibold text-xl"&gt;${t.name}&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="text-sm text-[#8c7f6a]"&gt;${t.date}&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="text-right"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="text-3xl font-semibold"&gt;</span><span class="s5">₹</span><span class="s3">${t.expenses.reduce((a,b)=&gt;a+b.amount,0)}&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs text-emerald-600"&gt;${t.members.length} friends&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>`).join('')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function openTrip(id) {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>currentTrip = trips.find(t =&gt; t.id === id)</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>if (!currentTrip) return</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('home-screen').classList.add('hidden')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('detail-screen').classList.remove('hidden')</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('trip-name-detail').textContent = currentTrip.name</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('trip-date-detail').textContent = currentTrip.date</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const total = currentTrip.expenses.reduce((sum, e) =&gt; sum + e.amount, 0)</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('total-spent').textContent = `</span><span class="s5">₹</span><span class="s3">${total}`</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>// Render expenses</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const expContainer = document.getElementById('detail-expenses')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>expContainer.innerHTML = currentTrip.expenses.map(e =&gt; `</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-3xl p-5 flex justify-between"&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="font-medium"&gt;${e.desc}&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs text-[#8c7f6a]"&gt;Paid by ${e.paidBy}&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                    </span>&lt;div class="text-2xl font-semibold"&gt;</span><span class="s5">₹</span><span class="s3">${e.amount}&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>`).join('')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function goBack() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>currentTrip = null</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('detail-screen').classList.add('hidden')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('home-screen').classList.remove('hidden')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>renderHome()</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function showNewTripModal() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('new-trip-modal').classList.remove('hidden')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('new-trip-modal').classList.add('flex')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function hideModals() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.querySelectorAll('.fixed').forEach(m =&gt; {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>m.classList.add('hidden')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>m.classList.remove('flex')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>})</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function createTrip() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const name = document.getElementById('modal-trip-name').value || "New Trip"</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const friends = document.getElementById('modal-friends').value.split(',').map(n =&gt; n.trim()).filter(Boolean)</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>friends.unshift("Rudy")</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const newTrip = {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>id: Date.now(),</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>name: name,</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>date: "April 2026",</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>members: friends,</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>expenses: []</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>trips.unshift(newTrip)</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>hideModals()</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>renderHome()</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>openTrip(newTrip.id)</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function showAddExpenseModal() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>if (!currentTrip) return</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const select = document.getElementById('modal-paid-by')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>select.innerHTML = currentTrip.members.map(m =&gt; `&lt;option&gt;${m}&lt;/option&gt;`).join('')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('add-expense-modal').classList.remove('hidden')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>document.getElementById('add-expense-modal').classList.add('flex')</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function addExpense() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>if (!currentTrip) return</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const desc = document.getElementById('modal-expense-name').value || "Expense"</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const amount = parseFloat(document.getElementById('modal-expense-amount').value) || 0</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>const paidBy = document.getElementById('modal-paid-by').value</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">            </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>if (amount &gt; 0) {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>currentTrip.expenses.push({ id: Date.now(), desc, amount, paidBy })</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>hideModals()</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">                </span>openTrip(currentTrip.id) // refresh</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function navigateHome() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>if (currentTrip) goBack()</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>else renderHome()</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function showProfile() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>alert("</span><span class="s4">👋</span><span class="s3"> Hi Rudy! This is exactly how SplitTrip will look on your Android phone — clean, minimalist, and super easy.")</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>// Launch the demo</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>function startDemo() {</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>renderHome()</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">            </span>console.log("%c</span><span class="s4">✅</span><span class="s3"> Open this file on your phone — it will feel like a real app!", "color:#d1b48c; font-size:15px")</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p4"><span class="s3"><span class="Apple-converted-space">        </span></span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>window.onload = startDemo</span></p>
-<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
-<p class="p2"><span class="s3">&lt;/body&gt;</span></p>
-<p class="p2"><span class="s3">&lt;/html&gt;</span></p>
+<body class="flex items-center justify-center min-h-screen p-4">
+  <div class="phone-frame">
+    <div class="status-bar">
+      <div class="flex-1" id="status-time">10:35</div>
+      <div class="flex items-center gap-3">
+        <span>5G</span>
+        <span>92%</span>
+      </div>
+    </div>
+
+    <div class="app-screen">
+      <div class="px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-2.5 h-2.5 rounded-full bg-black"></div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.25em] text-neutral-500">Split bills simply</div>
+            <div class="text-xl font-semibold tracking-[-0.05em] text-black">SplitTrip</div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="showNewTripModal()"
+          class="px-3 py-2 rounded-full bg-black text-white text-[11px] font-medium tracking-[0.08em] uppercase"
+        >
+          New Trip
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5" id="app-content">
+        <div id="home-screen" class="space-y-5">
+          <div class="space-y-2">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Trips</div>
+            <h2 class="text-xl font-semibold tracking-[-0.05em] text-black">Your trips</h2>
+            <p class="text-xs leading-5 text-neutral-500">
+              Equal split, quick editing, and clear settle-up summaries.
+            </p>
+          </div>
+
+          <div id="trips-container" class="space-y-3"></div>
+
+          <button
+            type="button"
+            onclick="showNewTripModal()"
+            class="w-full rounded-3xl bg-black text-white py-3.5 text-sm font-medium tracking-[0.04em]"
+          >
+            Create New Trip
+          </button>
+        </div>
+
+        <div id="detail-screen" class="hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="goBack()"
+              class="text-xs uppercase tracking-[0.18em] text-black font-medium"
+            >
+              Back
+            </button>
+
+            <button
+              type="button"
+              onclick="deleteCurrentTrip()"
+              class="text-xs uppercase tracking-[0.18em] text-neutral-500"
+            >
+              Delete Trip
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <div id="trip-name-detail" class="text-2xl font-semibold tracking-[-0.06em] text-black"></div>
+              <div id="trip-date-detail" class="text-xs text-neutral-500 mt-1"></div>
+            </div>
+
+            <div id="members-container" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-white border border-neutral-200 rounded-3xl p-3">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400">Spent</div>
+              <div id="total-spent" class="mono text-base font-semibold text-black mt-2">₹0</div>
+            </div>
+
+            <div class="bg-white border border-neutral-200 rounded-3xl p-3">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400">People</div>
+              <div id="total-members" class="mono text-base font-semibold text-black mt-2">0</div>
+            </div>
+
+            <div class="bg-white border border-neutral-200 rounded-3xl p-3">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400">Entries</div>
+              <div id="total-expenses" class="mono text-base font-semibold text-black mt-2">0</div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-neutral-200 rounded-3xl p-4 flex items-end justify-between gap-4">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400">Split Rule</div>
+              <p class="text-xs leading-5 text-neutral-500 mt-2">
+                Every expense is divided equally among all trip members.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onclick="showExpenseModal()"
+              class="shrink-0 px-3 py-2 rounded-full bg-black text-white text-[11px] font-medium uppercase tracking-[0.08em]"
+            >
+              Add Expense
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-medium text-black">Balances</div>
+              <div class="text-[11px] text-neutral-500">positive = receive</div>
+            </div>
+
+            <div id="balances-container" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-sm font-medium text-black">Who pays whom</div>
+            <div id="settlements-container" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-medium text-black">Expenses</div>
+              <div class="text-[11px] text-neutral-500">edit or delete anytime</div>
+            </div>
+
+            <div id="detail-expenses" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="new-trip-modal"
+    class="app-modal hidden fixed inset-0 bg-black/60 z-50 items-end"
+    onclick="if (event.target.id === 'new-trip-modal') hideModals()"
+  >
+    <div class="sheet bg-white w-full rounded-t-[28px] p-6">
+      <div class="text-xl font-semibold tracking-[-0.05em] text-black mb-5">New Trip</div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Trip Name</div>
+          <input
+            id="modal-trip-name"
+            type="text"
+            placeholder="Goa Weekend"
+            class="w-full rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3 text-sm outline-none"
+          />
+        </div>
+
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Members</div>
+          <textarea
+            id="modal-friends"
+            rows="3"
+            placeholder="Priya, Aarav, Neha"
+            class="w-full rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3 text-sm outline-none resize-none"
+          ></textarea>
+          <div class="text-[11px] text-neutral-500 mt-2">Rudy is added automatically.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <button
+          type="button"
+          onclick="hideModals()"
+          class="flex-1 rounded-2xl border border-neutral-200 py-3 text-sm text-black"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          onclick="createTrip()"
+          class="flex-1 rounded-2xl bg-black text-white py-3 text-sm font-medium"
+        >
+          Create
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="expense-modal"
+    class="app-modal hidden fixed inset-0 bg-black/60 z-50 items-end"
+    onclick="if (event.target.id === 'expense-modal') hideModals()"
+  >
+    <div class="sheet bg-white w-full rounded-t-[28px] p-6">
+      <div id="expense-modal-title" class="text-xl font-semibold tracking-[-0.05em] text-black mb-5">
+        New Expense
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Description</div>
+          <input
+            id="modal-expense-name"
+            type="text"
+            placeholder="Dinner"
+            class="w-full rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3 text-sm outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Amount</div>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-neutral-500">₹</span>
+              <input
+                id="modal-expense-amount"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="2400"
+                class="w-full rounded-2xl border border-neutral-200 bg-[#fafafa] pl-8 pr-4 py-3 text-sm outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Paid By</div>
+            <select
+              id="modal-paid-by"
+              class="w-full rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3 text-sm outline-none"
+            ></select>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-[#fafafa] px-4 py-3">
+          <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400">Split</div>
+          <div class="text-xs text-neutral-500 mt-2">This expense will be divided equally across everyone on the trip.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <button
+          type="button"
+          onclick="hideModals()"
+          class="flex-1 rounded-2xl border border-neutral-200 py-3 text-sm text-black"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          id="expense-modal-submit"
+          onclick="saveExpense()"
+          class="flex-1 rounded-2xl bg-black text-white py-3 text-sm font-medium"
+        >
+          Save Expense
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "splittrip_bw_v2";
+
+    const seedTrips = [
+      {
+        id: 1,
+        name: "Goa Beach Escape",
+        date: "April 9, 2026",
+        members: ["Rudy", "Priya", "Aarav", "Neha"],
+        expenses: [
+          { id: 101, desc: "Beach dinner", amount: 2400, paidBy: "Rudy" },
+          { id: 102, desc: "Scooter rental", amount: 1200, paidBy: "Priya" },
+          { id: 103, desc: "Breakfast", amount: 800, paidBy: "Neha" }
+        ]
+      }
+    ];
+
+    let trips = loadTrips();
+    let currentTrip = null;
+    let editingExpenseId = null;
+
+    function loadTrips() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : seedTrips;
+      } catch (error) {
+        return seedTrips;
+      }
+    }
+
+    function saveTripsToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trips));
+    }
+
+    function round2(value) {
+      return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+    }
+
+    function formatMoney(amount) {
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      }).format(Number(amount) || 0);
+    }
+
+    function formatToday() {
+      return new Date().toLocaleDateString("en-IN", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char];
+      });
+    }
+
+    function previewMembers(members) {
+      if (members.length <= 3) return members.join(" • ");
+      return members.slice(0, 2).join(" • ") + " +" + (members.length - 2);
+    }
+
+    function updateStatusTime() {
+      const now = new Date();
+      document.getElementById("status-time").textContent = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+    }
+
+    function getTripTotal(trip) {
+      return round2(trip.expenses.reduce((sum, expense) => sum + Number(expense.amount || 0), 0));
+    }
+
+    function getBalances(trip) {
+      const balances = {};
+      trip.members.forEach((member) => {
+        balances[member] = 0;
+      });
+
+      if (!trip.members.length) return balances;
+
+      trip.expenses.forEach((expense) => {
+        const amount = round2(Number(expense.amount || 0));
+        const share = round2(amount / trip.members.length);
+
+        trip.members.forEach((member) => {
+          balances[member] = round2(balances[member] - share);
+        });
+
+        if (balances[expense.paidBy] === undefined) {
+          balances[expense.paidBy] = 0;
+        }
+
+        balances[expense.paidBy] = round2(balances[expense.paidBy] + amount);
+      });
+
+      return balances;
+    }
+
+    function getSettlements(trip) {
+      const balances = getBalances(trip);
+
+      const creditors = Object.entries(balances)
+        .filter(([, amount]) => amount > 0.01)
+        .map(([name, amount]) => ({ name, amount: round2(amount) }))
+        .sort((a, b) => b.amount - a.amount);
+
+      const debtors = Object.entries(balances)
+        .filter(([, amount]) => amount < -0.01)
+        .map(([name, amount]) => ({ name, amount: round2(Math.abs(amount)) }))
+        .sort((a, b) => b.amount - a.amount);
+
+      const settlements = [];
+
+      let debtorIndex = 0;
+      let creditorIndex = 0;
+
+      while (debtorIndex < debtors.length && creditorIndex < creditors.length) {
+        const debtor = debtors[debtorIndex];
+        const creditor = creditors[creditorIndex];
+        const amount = round2(Math.min(debtor.amount, creditor.amount));
+
+        if (amount > 0.01) {
+          settlements.push({
+            from: debtor.name,
+            to: creditor.name,
+            amount
+          });
+        }
+
+        debtor.amount = round2(debtor.amount - amount);
+        creditor.amount = round2(creditor.amount - amount);
+
+        if (debtor.amount <= 0.01) debtorIndex += 1;
+        if (creditor.amount <= 0.01) creditorIndex += 1;
+      }
+
+      return settlements;
+    }
+
+    function showHome() {
+      currentTrip = null;
+      document.getElementById("detail-screen").classList.add("hidden");
+      document.getElementById("home-screen").classList.remove("hidden");
+      renderHome();
+    }
+
+    function renderHome() {
+      const container = document.getElementById("trips-container");
+
+      if (!trips.length) {
+        container.innerHTML = `
+          <div class="bg-white border border-neutral-200 rounded-3xl p-5">
+            <div class="text-base font-semibold tracking-[-0.04em] text-black">No trips yet</div>
+            <div class="text-xs leading-5 text-neutral-500 mt-2">
+              Create your first trip and start tracking who owes whom.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = trips
+        .map((trip) => {
+          const total = getTripTotal(trip);
+
+          return `
+            <button
+              type="button"
+              onclick="openTrip(${trip.id})"
+              class="w-full text-left bg-white border border-neutral-200 rounded-3xl p-4"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                  <div class="text-base font-semibold tracking-[-0.04em] text-black truncate">
+                    ${escapeHtml(trip.name)}
+                  </div>
+                  <div class="text-xs text-neutral-500 mt-1">${escapeHtml(trip.date)}</div>
+                </div>
+
+                <div class="text-right shrink-0">
+                  <div class="mono text-base font-semibold text-black">${formatMoney(total)}</div>
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400 mt-1">
+                    ${trip.members.length} people
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-neutral-100 flex items-center justify-between text-[11px] text-neutral-500 gap-3">
+                <span>${trip.expenses.length} expenses</span>
+                <span class="truncate">${escapeHtml(previewMembers(trip.members))}</span>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function renderDetail() {
+      if (!currentTrip) return;
+
+      const liveTrip = trips.find((trip) => trip.id === currentTrip.id);
+      if (!liveTrip) {
+        showHome();
+        return;
+      }
+
+      currentTrip = liveTrip;
+
+      document.getElementById("trip-name-detail").textContent = currentTrip.name;
+      document.getElementById("trip-date-detail").textContent = currentTrip.date;
+      document.getElementById("total-spent").textContent = formatMoney(getTripTotal(currentTrip));
+      document.getElementById("total-members").textContent = currentTrip.members.length;
+      document.getElementById("total-expenses").textContent = currentTrip.expenses.length;
+
+      document.getElementById("members-container").innerHTML = currentTrip.members
+        .map(
+          (member) => `
+            <div class="px-3 py-1.5 rounded-full bg-white border border-neutral-200 text-[11px] uppercase tracking-[0.12em] text-black">
+              ${escapeHtml(member)}
+            </div>
+          `
+        )
+        .join("");
+
+      renderBalances(currentTrip);
+      renderSettlements(currentTrip);
+      renderExpenses(currentTrip);
+    }
+
+    function renderBalances(trip) {
+      const container = document.getElementById("balances-container");
+      const balances = getBalances(trip);
+
+      container.innerHTML = trip.members
+        .map((member) => {
+          const value = round2(balances[member] || 0);
+          const state =
+            value > 0.01 ? "to receive" : value < -0.01 ? "to pay" : "settled";
+          const prefix = value > 0.01 ? "+" : value < -0.01 ? "-" : "";
+          const displayAmount = formatMoney(Math.abs(value));
+
+          return `
+            <div class="bg-white border border-neutral-200 rounded-3xl p-3">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-neutral-400">${escapeHtml(member)}</div>
+              <div class="mono text-base font-semibold text-black mt-2">${prefix}${displayAmount}</div>
+              <div class="text-[11px] text-neutral-500 mt-1">${state}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderSettlements(trip) {
+      const container = document.getElementById("settlements-container");
+      const settlements = getSettlements(trip);
+
+      if (!settlements.length) {
+        container.innerHTML = `
+          <div class="bg-white border border-neutral-200 rounded-3xl p-4">
+            <div class="text-sm font-medium text-black">Everyone is settled up.</div>
+            <div class="text-xs text-neutral-500 mt-1">No payments are needed right now.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = settlements
+        .map(
+          (item) => `
+            <div class="bg-white border border-neutral-200 rounded-3xl p-4 flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <div class="text-sm text-black">
+                  <span class="font-medium">${escapeHtml(item.from)}</span>
+                  pays
+                  <span class="font-medium">${escapeHtml(item.to)}</span>
+                </div>
+                <div class="text-[11px] text-neutral-500 mt-1">Suggested settle-up payment</div>
+              </div>
+
+              <div class="mono text-sm font-semibold text-black shrink-0">${formatMoney(item.amount)}</div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function renderExpenses(trip) {
+      const container = document.getElementById("detail-expenses");
+
+      if (!trip.expenses.length) {
+        container.innerHTML = `
+          <div class="bg-white border border-neutral-200 rounded-3xl p-5">
+            <div class="text-sm font-medium text-black">No expenses yet</div>
+            <div class="text-xs text-neutral-500 mt-2">Add one to calculate balances automatically.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = trip.expenses
+        .map((expense) => {
+          const share = round2(Number(expense.amount || 0) / trip.members.length);
+
+          return `
+            <div class="bg-white border border-neutral-200 rounded-3xl p-4">
+              <div class="flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                  <div class="text-sm font-medium text-black">${escapeHtml(expense.desc)}</div>
+                  <div class="text-[11px] text-neutral-500 mt-1">
+                    Paid by ${escapeHtml(expense.paidBy)} • ${formatMoney(share)} each
+                  </div>
+                </div>
+
+                <div class="text-right shrink-0">
+                  <div class="mono text-base font-semibold text-black">${formatMoney(expense.amount)}</div>
+                  <div class="flex justify-end gap-2 mt-3">
+                    <button
+                      type="button"
+                      onclick="showExpenseModal(${expense.id})"
+                      class="px-2.5 py-1.5 rounded-full border border-neutral-200 text-[11px] text-black"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onclick="deleteExpense(${expense.id})"
+                      class="px-2.5 py-1.5 rounded-full border border-neutral-200 text-[11px] text-neutral-500"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openTrip(id) {
+      currentTrip = trips.find((trip) => trip.id === Number(id));
+      if (!currentTrip) return;
+
+      document.getElementById("home-screen").classList.add("hidden");
+      document.getElementById("detail-screen").classList.remove("hidden");
+      renderDetail();
+    }
+
+    function goBack() {
+      showHome();
+    }
+
+    function showModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function resetTripForm() {
+      document.getElementById("modal-trip-name").value = "";
+      document.getElementById("modal-friends").value = "";
+    }
+
+    function resetExpenseForm() {
+      editingExpenseId = null;
+      document.getElementById("expense-modal-title").textContent = "New Expense";
+      document.getElementById("expense-modal-submit").textContent = "Save Expense";
+      document.getElementById("modal-expense-name").value = "";
+      document.getElementById("modal-expense-amount").value = "";
+      document.getElementById("modal-paid-by").innerHTML = "";
+    }
+
+    function hideModals() {
+      document.querySelectorAll(".app-modal").forEach((modal) => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+
+      resetTripForm();
+      resetExpenseForm();
+    }
+
+    function showNewTripModal() {
+      showModal("new-trip-modal");
+    }
+
+    function createTrip() {
+      const name = document.getElementById("modal-trip-name").value.trim() || "New Trip";
+      const membersInput = document.getElementById("modal-friends").value
+        .split(",")
+        .map((namePart) => namePart.trim())
+        .filter(Boolean);
+
+      const members = [...new Set(["Rudy", ...membersInput])];
+
+      const newTrip = {
+        id: Date.now(),
+        name,
+        date: formatToday(),
+        members,
+        expenses: []
+      };
+
+      trips.unshift(newTrip);
+      saveTripsToStorage();
+      hideModals();
+      renderHome();
+      openTrip(newTrip.id);
+    }
+
+    function populatePaidByOptions(selectedMember) {
+      const select = document.getElementById("modal-paid-by");
+      select.innerHTML = currentTrip.members
+        .map(
+          (member) => `
+            <option value="${escapeHtml(member)}">${escapeHtml(member)}</option>
+          `
+        )
+        .join("");
+
+      select.value = selectedMember || currentTrip.members[0] || "";
+    }
+
+    function showExpenseModal(expenseId = null) {
+      if (!currentTrip) return;
+
+      populatePaidByOptions();
+      editingExpenseId = expenseId ? Number(expenseId) : null;
+
+      if (editingExpenseId) {
+        const expense = currentTrip.expenses.find((item) => item.id === editingExpenseId);
+        if (!expense) return;
+
+        document.getElementById("expense-modal-title").textContent = "Edit Expense";
+        document.getElementById("expense-modal-submit").textContent = "Save Changes";
+        document.getElementById("modal-expense-name").value = expense.desc;
+        document.getElementById("modal-expense-amount").value = expense.amount;
+        populatePaidByOptions(expense.paidBy);
+      } else {
+        document.getElementById("expense-modal-title").textContent = "New Expense";
+        document.getElementById("expense-modal-submit").textContent = "Save Expense";
+        document.getElementById("modal-expense-name").value = "";
+        document.getElementById("modal-expense-amount").value = "";
+        populatePaidByOptions(currentTrip.members[0]);
+      }
+
+      showModal("expense-modal");
+    }
+
+    function saveExpense() {
+      if (!currentTrip) return;
+
+      const desc = document.getElementById("modal-expense-name").value.trim() || "Expense";
+      const amount = Number(document.getElementById("modal-expense-amount").value);
+      const paidBy = document.getElementById("modal-paid-by").value;
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+      }
+
+      if (editingExpenseId) {
+        const expense = currentTrip.expenses.find((item) => item.id === editingExpenseId);
+        if (!expense) return;
+
+        expense.desc = desc;
+        expense.amount = round2(amount);
+        expense.paidBy = paidBy;
+      } else {
+        currentTrip.expenses.unshift({
+          id: Date.now(),
+          desc,
+          amount: round2(amount),
+          paidBy
+        });
+      }
+
+      saveTripsToStorage();
+      hideModals();
+      renderDetail();
+      renderHome();
+    }
+
+    function deleteExpense(expenseId) {
+      if (!currentTrip) return;
+
+      const expense = currentTrip.expenses.find((item) => item.id === Number(expenseId));
+      if (!expense) return;
+
+      const confirmed = confirm(`Delete "${expense.desc}"?`);
+      if (!confirmed) return;
+
+      currentTrip.expenses = currentTrip.expenses.filter((item) => item.id !== Number(expenseId));
+
+      const tripIndex = trips.findIndex((trip) => trip.id === currentTrip.id);
+      if (tripIndex !== -1) {
+        trips[tripIndex] = currentTrip;
+      }
+
+      saveTripsToStorage();
+      renderDetail();
+      renderHome();
+    }
+
+    function deleteCurrentTrip() {
+      if (!currentTrip) return;
+
+      const confirmed = confirm(`Delete "${currentTrip.name}"?`);
+      if (!confirmed) return;
+
+      trips = trips.filter((trip) => trip.id !== currentTrip.id);
+      saveTripsToStorage();
+      showHome();
+    }
+
+    function startDemo() {
+      updateStatusTime();
+      renderHome();
+      setInterval(updateStatusTime, 60000);
+    }
+
+    window.onload = startDemo;
+  </script>
 </body>
 </html>
